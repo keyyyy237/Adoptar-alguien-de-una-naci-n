@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plataforma Internacional de Adopciones</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body {font-family:'Roboto',sans-serif; margin:0; background:#eef1f5; scroll-behavior:smooth; line-height:1.6;}
+header {background:#1a2a3a; color:white; padding:25px; text-align:center;}
+nav {position:sticky; top:0; background:white; padding:10px; text-align:center; box-shadow:0 2px 5px rgba(0,0,0,0.1); z-index:100;}
+nav a {margin:10px; text-decoration:none; color:#1a2a3a; font-weight:500; transition:0.3s;}
+nav a.active, nav a:hover {color:#0b5ed7; text-decoration:underline;}
+.section {max-width:1000px; margin:40px auto; background:white; padding:30px; border-radius:12px; box-shadow:0 0 20px rgba(0,0,0,0.1);}
+.section h2 {margin-top:0; color:#0b5ed7;}
+.card {background:#f9f9f9; padding:15px; border-radius:10px; margin-bottom:15px; box-shadow:0 0 5px rgba(0,0,0,0.05);}
+.card i {color:#0b5ed7; margin-right:10px;}
+input, select, textarea {width:100%; padding:12px; margin-bottom:10px; border-radius:6px; border:1px solid #ccc;}
+button {width:100%; padding:14px; background:#0b5ed7; color:white; border:none; cursor:pointer; border-radius:6px; margin-bottom:10px; transition:0.3s;}
+button:hover {background:#084298;}
+.search-box {position:relative;}
+#lista {position:absolute; width:100%; background:white; border:1px solid #ccc; max-height:200px; overflow-y:auto; display:none; z-index:10;}
+.item {padding:10px; cursor:pointer;}
+.item:hover {background:#eee;}
+#certificado {display:none; padding:25px; border:2px solid black; text-align:center; margin-top:20px; font-family:"Times New Roman";}
+table {width:100%; border-collapse:collapse; margin-top:15px;}
+th,td {border:1px solid #ccc; padding:8px; text-align:center;}
+th {background:#0b5ed7; color:white;}
+#modal {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; z-index:200;}
+#modalContent {background:white; padding:30px; max-width:600px; text-align:center; border-radius:10px;}
+.faq {margin-bottom:10px; border:1px solid #ccc; border-radius:8px; padding:12px; cursor:pointer; background:#f7f7f7; transition:0.3s;}
+.faq:hover {background:#eee;}
+.faq-content {display:none; padding:10px; border-top:1px solid #ccc; background:#fff;}
+#toTop {position:fixed; bottom:30px; right:30px; background:#0b5ed7; color:white; padding:12px 15px; border:none; border-radius:50%; font-size:18px; cursor:pointer; display:none; z-index:150;}
+</style>
+</head>
+<body>
+
+<!-- Modal inicial -->
+<div id="modal">
+  <div id="modalContent">
+    <h2>Bienvenido a la Plataforma Internacional de Adopciones</h2>
+    <p>Esta plataforma permite registrar procesos simbólicos de integración cultural entre ciudadanos de todo el mundo. Cada solicitud genera un certificado oficial y queda registrada en nuestro historial.</p>
+    <button onclick="cerrarModal()">Continuar</button>
+  </div>
+</div>
+
+<header>
+  <h1>Plataforma Internacional de Adopciones</h1>
+</header>
+
+<nav id="navbar">
+  <a href="#info">Información</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#form">Solicitud</a>
+  <a href="#certificados">Certificados</a>
+  <a href="#historial">Historial</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contacto">Contacto</a>
+  <a href="#estadisticas">Estadísticas</a>
+  <a href="#juego">Juego</a>
+</nav>
+
+<div class="section" id="info">
+  <h2>Información General</h2>
+  <div class="card"><i class="fas fa-globe"></i> Objetivo: Integración cultural simbólica internacional.</div>
+  <div class="card"><i class="fas fa-shield-alt"></i> Seguridad: Datos protegidos y certificados oficiales.</div>
+  <div class="card"><i class="fas fa-file-alt"></i> Certificados: Descargables en PDF con ID único.</div>
+</div>
+
+<div class="section" id="proceso">
+  <h2>Proceso de Adopción</h2>
+  <ol>
+    <li>Registro en formulario.</li>
+    <li>Selección de país y persona a adoptar.</li>
+    <li>Generación de certificado oficial.</li>
+    <li>Registro en historial público.</li>
+    <li>Descarga de certificado.</li>
+  </ol>
+</div>
+
+<div class="section" id="form">
+  <h2>Formulario de Solicitud</h2>
+  <input id="nombre" placeholder="Nombre completo del solicitante">
+  <div class="search-box">
+    <input id="buscador" placeholder="Buscar país..." onkeyup="filtrar()">
+    <div id="lista"></div>
+  </div>
+  <input id="persona" placeholder="Nombre de la persona a adoptar">
+  <button onclick="procesar()">Enviar solicitud</button>
+
+  <div id="certificado">
+    <h2>REGISTRO OFICIAL</h2>
+    <p id="texto"></p>
+    <img id="bandera" width="120">
+    <p id="fecha"></p>
+    <p id="id"></p>
+    <button onclick="descargarPDF()">Descargar PDF</button>
+  </div>
+</div>
+
+<div class="section" id="certificados">
+  <h2>Sobre los Certificados</h2>
+  <ul>
+    <li>Nombre del solicitante.</li>
+    <li>Nombre de la persona adoptada.</li>
+    <li>País seleccionado con bandera.</li>
+    <li>ID único y fecha.</li>
+    <li>Formato PDF descargable.</li>
+  </ul>
+</div>
+
+<div class="section" id="historial">
+  <h2>Historial de Solicitudes</h2>
+  <input type="text" id="filtroHist" placeholder="Buscar en historial..." onkeyup="filtrarHist()">
+  <table id="tablaHistorial">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Solicitante</th>
+        <th>Adoptado</th>
+        <th>País</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="section" id="faq">
+  <h2>Preguntas Frecuentes (FAQ)</h2>
+  <div class="faq" onclick="toggleFAQ(this)">¿Es una adopción real?</div>
+  <div class="faq-content">No, es simbólica y educativa.</div>
+  <div class="faq" onclick="toggleFAQ(this)">¿Puedo descargar el certificado?</div>
+  <div class="faq-content">Sí, cada solicitud genera un certificado PDF oficial.</div>
+  <div class="faq" onclick="toggleFAQ(this)">¿Se guardan los datos?</div>
+  <div class="faq-content">Sí, localmente en tu navegador para tu sesión.</div>
+</div>
+
+<div class="section" id="contacto">
+  <h2>Contacto / Ayuda</h2>
+  <p>Correo: <a href="mailto:soporte@adopciones.com">soporte@adopciones.com</a></p>
+  <p>Teléfono: +00 123 456 789</p>
+</div>
+
+<div class="section" id="estadisticas">
+  <h2>Estadísticas</h2>
+  <p>Total de adopciones registradas: <span id="totalAdopciones">0</span></p>
+</div>
+
+<div class="section" id="juego">
+  <h2>Juego de Rebote</h2>
+  <p>Usa el mouse, teclado o tu dedo para mover la barra y mantener la bolita rebotando. ¡Intenta superar tu récord!</p>
+  <canvas id="gameCanvas" width="400" height="500" style="background:#f9f9f9; display:block; margin:auto; border:2px solid #0b5ed7; border-radius:10px;"></canvas>
+  <p>Score: <span id="score">0</span> | Récord: <span id="highScore">0</span></p>
+</div>
+
+<button id="toTop" onclick="topFunction()"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// Modal
+function cerrarModal(){ document.getElementById("modal").style.display="none"; }
+
+// Scroll spy
+window.addEventListener('scroll',()=>{ let sections=document.querySelectorAll('.section'); let links=document.querySelectorAll('nav a'); let scrollPos=window.scrollY+100;
+sections.forEach((sec,i)=>{ if(sec.offsetTop<=scrollPos && sec.offsetTop+sec.offsetHeight>scrollPos){ links.forEach(a=>a.classList.remove('active')); links[i].classList.add('active');}}); });
+
+// Botón volver arriba
+window.onscroll=function(){document.getElementById("toTop").style.display=(document.body.scrollTop>200||document.documentElement.scrollTop>200)?"block":"none";};
+function topFunction(){window.scrollTo({top:0,behavior:'smooth'});}
+
+// FAQ toggle
+function toggleFAQ(elem){ let content=elem.nextElementSibling; content.style.display=content.style.display==="block"?"none":"block"; }
+
+// Países
+const paises=["Afganistán","Albania","Alemania","Andorra","Angola","Argentina","Armenia","Australia","Austria","Azerbaiyán","Bahamas","Bangladés","Barbados","Bélgica","Belice","Benín","Bolivia","Bosnia y Herzegovina","Brasil","Bulgaria","Canadá","Chile","China","Colombia","Costa Rica","Croacia","Cuba","Dinamarca","Ecuador","Egipto","El Salvador","España","Estados Unidos","Estonia","Etiopía","Filipinas","Finlandia","Francia","Grecia","Guatemala","Honduras","Hungría","India","Indonesia","Irlanda","Islandia","Italia","Japón","México","Nigeria","Perú","Polonia","Portugal","Reino Unido","Rusia","Sudáfrica","Suecia","Suiza","Turquía","Venezuela"];
+let seleccionado=null;
+
+// Filtrar países
+function filtrar(){ let texto=document.getElementById("buscador").value.toLowerCase(); let lista=document.getElementById("lista"); lista.innerHTML=""; lista.style.display="block";
+paises.filter(p=>p.toLowerCase().startsWith(texto)).forEach(p=>{ let div=document.createElement("div"); div.className="item"; div.innerText=p; div.onclick=()=>{document.getElementById("buscador").value=p; seleccionado=p; lista.style.display="none";}; lista.appendChild(div);}); }
+
+// Código bandera
+function codigoPais(p){ const cod={"Afganistán":"af","Albania":"al","Alemania":"de","Argentina":"ar","Brasil":"br","Chile":"cl","Colombia":"co","Cuba":"cu","México":"mx","Nigeria":"ng","Perú":"pe","España":"es","Estados Unidos":"us","Rusia":"ru","Turquía":"tr","Venezuela":"ve"}; return cod[p]||"us"; }
+
+// Historial
+let historial=JSON.parse(localStorage.getItem("historial"))||[];
+function actualizarTabla(){ let tbody=document.querySelector("#tablaHistorial tbody"); tbody.innerHTML=""; historial.forEach(r=>{ let tr=document.createElement("tr"); tr.innerHTML=`<td>${r.id}</td><td>${r.nombre}</td><td>${r.persona}</td><td>${r.pais}</td><td>${r.fecha}</td>`; tbody.appendChild(tr);}); document.getElementById("totalAdopciones").innerText=historial.length; }
+actualizarTabla();
+function filtrarHist(){ let texto=document.getElementById("filtroHist").value.toLowerCase(); let tbody=document.querySelector("#tablaHistorial tbody"); tbody.innerHTML="";
+historial.filter(r=>r.nombre.toLowerCase().includes(texto)||r.persona.toLowerCase().includes(texto)||r.pais.toLowerCase().includes(texto)).forEach(r=>{ let tr=document.createElement("tr"); tr.innerHTML=`<td>${r.id}</td><td>${r.nombre}</td><td>${r.persona}</td><td>${r.pais}</td><td>${r.fecha}</td>`; tbody.appendChild(tr);}); }
+
+// Procesar solicitud
+function procesar(){ let nombre=document.getElementById("nombre").value; let persona=document.getElementById("persona").value; if(!nombre||!persona||!seleccionado){ alert("Complete todos los campos"); return; }
+let fecha=new Date().toLocaleDateString(); let id=Math.floor(Math.random()*99999);
+document.getElementById("texto").innerText=`${nombre} ha registrado la adopción de ${persona} (${seleccionado})`;
+document.getElementById("bandera").src="https://flagcdn.com/w320/"+codigoPais(seleccionado)+".png";
+document.getElementById("fecha").innerText=fecha;
+document.getElementById("id").innerText="ID: "+id;
+document.getElementById("certificado").style.display="block";
+historial.push({id,nombre,persona,pais:seleccionado,fecha});
+localStorage.setItem("historial",JSON.stringify(historial));
+actualizarTabla();
+document.getElementById("nombre").value=""; document.getElementById("persona").value=""; document.getElementById("buscador").value=""; seleccionado=null;
+}
+
+// Descargar PDF
+function descargarPDF(){ const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFont("Times","Normal"); doc.setFontSize(18);
+doc.text("REGISTRO OFICIAL DE ADOPCIÓN",20,30); doc.setFontSize(12); doc.text(document.getElementById("texto").innerText,20,50);
+doc.text("Fecha: "+document.getElementById("fecha").innerText,20,60); doc.text(document.getElementById("id").innerText,20,70); doc.save("certificado.pdf"); }
+
+// Juego de rebote
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+let ballRadius = 12;
+let x = canvas.width/2; let y = canvas.height - 30;
+let dx = 2; let dy = -2;
+let paddleHeight = 12; let paddleWidth = 80;
+let paddleX = (canvas.width-paddleWidth)/2;
+let rightPressed = false; let leftPressed = false;
+let score = 0; let highScore = localStorage.getItem("highScore")||0;
+document.getElementById("highScore").innerText = highScore;
+
+// Eventos teclado
+document.addEventListener("keydown", e=>{ if(e.key=="Right"||e.key=="ArrowRight") rightPressed=true; if(e.key=="Left"||e.key=="ArrowLeft") leftPressed=true; });
+document.addEventListener("keyup", e=>{ if(e.key=="Right"||e.key=="ArrowRight") rightPressed=false; if(e.key=="Left"||e.key=="ArrowLeft") leftPressed=false; });
+
+// Eventos táctil
+let touchStartX = null;
+canvas.addEventListener("touchstart", e=>{ touchStartX = e.touches[0].clientX; });
+canvas.addEventListener("touchmove", e=>{
+  if(touchStartX !== null){
+    let touchX = e.touches[0].clientX;
+    let diff = touchX - touchStartX;
+    paddleX += diff;
+    if(paddleX<0) paddleX=0;
+    if(paddleX>canvas.width-paddleWidth) paddleX=canvas.width-paddleWidth;
+    touchStartX = touchX;
+  }
+});
+
+function drawBall(){ ctx.beginPath(); ctx.arc(x,y,ballRadius,0,Math.PI*2); ctx.fillStyle="#0b5ed7"; ctx.fill(); ctx.closePath(); }
+function drawPaddle(){ ctx.beginPath(); ctx.rect(paddleX,canvas.height-paddleHeight-5,paddleWidth,paddleHeight); ctx.fillStyle="#0b5ed7"; ctx.fill(); ctx.closePath(); }
+function updateScore(){ document.getElementById("score").innerText=score; document.getElementById("highScore").innerText=highScore; }
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  drawBall(); drawPaddle();
+  x += dx; y += dy;
+
+  if(x + dx > canvas.width-ballRadius || x + dx < ballRadius){ dx = -dx; }
+  if(y + dy < ballRadius){ dy = -dy; }
+
+  if(y + dy > canvas.height-ballRadius-paddleHeight-5){
+    if(x > paddleX && x < paddleX + paddleWidth){
+      dy = -dy; score++; dx *=1.02; dy *=1.02;
+      if(score>highScore){ highScore=score; localStorage.setItem("highScore",highScore); }
+    }
+    else{ alert("Juego terminado! Tu puntaje: "+score); score=0; dx=2; dy=-2; x=canvas.width/2; y=canvas.height-30; }
+  }
+
+  if(rightPressed && paddleX < canvas.width-paddleWidth){ paddleX +=7; }
+  else if(leftPressed && paddleX >0){ paddleX -=7; }
+
+  updateScore();
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
